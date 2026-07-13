@@ -506,8 +506,8 @@ function Projects() {
 
 function Achievements() {
   const items = [
-    { title: "1st Runner-Up", event: "IIM Indore Hackathon", icon: FaTrophy },
-    { title: "2nd Runner-Up", event: "IIT Mandi Hackathon", icon: FaTrophy },
+    { title: "1st Runner-Up", event: "IIM Indore Hackathon", icon: FaTrophy, href: "https://drive.google.com/file/d/1UeGlH2vVFJmFIqf793mU5BtokPtxxBgy/view?usp=sharing" },
+    { title: "2nd Runner-Up", event: "IIT Mandi Hackathon", icon: FaTrophy, href: "https://drive.google.com/file/d/1MGlBOTqoOkLGaLhMa2FTRoSNprJ8BynH/view?usp=sharing" },
     { title: "LeetCode Profile", event: "procoder_abhinav", icon: SiLeetcode, href: "https://leetcode.com/u/procoder_abhinav/" },
   ];
   return (
@@ -543,8 +543,9 @@ function Achievements() {
 
 function Certifications() {
   const certs = [
-    { name: "NVIDIA Deep Learning Certification", issuer: "NVIDIA", Icon: SiNvidia, date: "2024" },
-    { name: "AI / ML Specialization", issuer: "Udemy", date: "2024" },
+    { name: "NVIDIA Deep Learning Certification", issuer: "NVIDIA", Icon: SiNvidia, date: "2024", href: "https://drive.google.com/file/d/1gvqUx6Om6U01ve5U4fc3NfsS0y2iCVug/view?usp=sharing" },
+    { name: "AI / ML Data Science Specialization", issuer: "Udemy", date: "2024", href: "https://drive.google.com/file/d/1Wyz9A7T9BqXEzufaztM8si-Rnp_iGowU/view?usp=sharing" },
+    { name: "Gen AI with LangChain & Hugging Face", issuer: "Udemy", date: "2024", href: "https://drive.google.com/file/d/14Ny5JKAJpNDuFo3nwOb0mIzHZ2iAA6YF/view?usp=sharing" },
   ];
   return (
     <Section id="certifications">
@@ -560,7 +561,11 @@ function Certifications() {
                 <div className="font-semibold">{c.name}</div>
                 <div className="text-sm text-muted-foreground">{c.issuer} · {c.date}</div>
               </div>
-              <a href="#" className="text-sm rounded-full glass px-3 py-1.5 hover:bg-white/10">Credential</a>
+              {c.href && (
+                <a href={c.href} target="_blank" rel="noreferrer" className="text-sm rounded-full glass px-3 py-1.5 hover:bg-white/10 shrink-0">
+                  Credential
+                </a>
+              )}
             </div>
           </GlowCard>
         ))}
