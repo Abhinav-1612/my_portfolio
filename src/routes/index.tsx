@@ -440,11 +440,13 @@ function Services() {
 
 const PROJECTS = [
   {
-    title: "PDF Analyzer using RAG",
-    desc: "Intelligent document analysis platform processing single & multi-PDF workflows with OCR and semantic retrieval.",
-    features: ["RAG Pipeline", "ChromaDB", "PaddleOCR", "Tesseract", "Semantic Search", "LLM Q&A"],
-    stack: ["Python", "FastAPI", "LangChain", "ChromaDB", "OCR", "LLM", "Hugging Face"],
-    demo: "https://pdf-researchpaperanalysergenaiapp-msxta66j8cekfwojvm7sdk.streamlit.app/",
+    title: "Research Paper Intelligence",
+    desc: "An agentic research assistant that reads complex papers, finds evidence with hybrid search, and answers questions with cited context.",
+    features: ["Agentic RAG", "Hybrid Search", "Cross-Encoder Reranking", "OCR Fallback", "Query Decomposition", "Langfuse Tracing"],
+    stack: ["Python", "FastAPI", "LangGraph", "BM25", "ChromaDB", "React"],
+    featured: true,
+    repo: "https://github.com/Abhinav-1612/PDF-Researchpaper_analyser_GENAI_APP",
+    demo: "https://pdf-researchpaperanalysergenaiapp.streamlit.app/",
   },
   {
     title: "FastAPI Blog Application",
@@ -467,8 +469,14 @@ function Projects() {
       <SectionTitle eyebrow="Projects" title="Featured Work" sub="Selected builds across RAG, agentic AI, and backend systems." />
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
         {PROJECTS.map((p) => (
-          <GlowCard key={p.title} className="flex flex-col">
-            <div className="aspect-video rounded-xl bg-gradient-brand/20 border border-white/10 relative overflow-hidden">
+          <GlowCard key={p.title} className={`flex flex-col ${p.featured ? "lg:col-span-2 ring-1 ring-neon-cyan/30" : ""}`}>
+            {p.featured && (
+              <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-neon-cyan">
+                <span className="h-2 w-2 rounded-full bg-neon-cyan" />
+                Flagship project
+              </div>
+            )}
+            <div className={`${p.featured ? "aspect-[2.7/1]" : "aspect-video"} rounded-xl bg-gradient-brand/20 border border-white/10 relative overflow-hidden`}>
               <div className="absolute inset-0 grid-bg opacity-40" />
               <div className="absolute inset-0 grid place-items-center text-4xl font-display font-bold text-gradient opacity-90">
                 {p.title.split(" ").map((w) => w[0]).slice(0, 3).join("")}
@@ -487,9 +495,9 @@ function Projects() {
               ))}
             </div>
             <div className="mt-6 flex gap-2">
-              <a href="https://github.com/Abhinav-1612" target="_blank" rel="noreferrer"
+              <a href={p.repo ?? "https://github.com/Abhinav-1612"} target="_blank" rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-sm hover:bg-white/10">
-                <FaGithub /> GitHub
+                <FaGithub /> {p.featured ? "View repository" : "GitHub"}
               </a>
               {p.demo && (
                 <a href={p.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-3 py-1.5 text-sm text-primary-foreground shadow-glow">
