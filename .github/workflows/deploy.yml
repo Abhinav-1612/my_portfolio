@@ -28,10 +28,25 @@ jobs:
         run: npm ci
       - name: Build static site
         run: npm run build
+      - name: Prepare GitHub Pages files
+        run: |
+          mkdir -p deploy
+          if [ -f dist/client/_shell.html ]; then
+            cp -r dist/client/. deploy/
+            cp deploy/_shell.html deploy/index.html
+            cp deploy/_shell.html deploy/404.html
+          elif [ -f dist/client/index.html ]; then
+            cp -r dist/client/. deploy/
+            cp deploy/index.html deploy/404.html
+          else
+            echo "Could not find the built HTML shell in dist/client."
+            find dist -maxdepth 3 -type f -name '*.html'
+            exit 1
+          fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .output/public
+          path: deploy
 
   deploy:
     needs: build
