@@ -438,7 +438,7 @@ function Services() {
   );
 }
 
-const PROJECTS = [
+const PROJECTS: { title: string; desc: string; features: string[]; stack: string[]; demo?: string; featured?: boolean; repo?: string }[] = [
   {
     title: "Research Paper Intelligence",
     desc: "An agentic research assistant that reads complex papers, finds evidence with hybrid search, and answers questions with cited context.",
