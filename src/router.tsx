@@ -7,7 +7,8 @@ export const getRouter = () => {
 
   const router = createRouter({
     routeTree,
-    basepath: import.meta.env.BASE_URL,
+    // Render the shell at / during the build; use the repository prefix in browsers.
+    basepath: import.meta.env.SSR ? "/" : import.meta.env.BASE_URL,
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
