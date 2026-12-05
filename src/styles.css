@@ -59,8 +59,8 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --color-neon-blue: var(--neon-blue);
   --color-neon-purple: var(--neon-purple);
   --color-neon-cyan: var(--neon-cyan);
@@ -141,6 +141,30 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+/* Editorial refresh: warm ink, muted brass, and soft sage accents. */
+:root, .dark {
+  --background: oklch(0.16 0.018 158);
+  --foreground: oklch(0.95 0.012 83);
+  --card: oklch(0.21 0.02 158);
+  --card-foreground: oklch(0.95 0.012 83);
+  --popover: oklch(0.21 0.02 158);
+  --popover-foreground: oklch(0.95 0.012 83);
+  --primary: oklch(0.76 0.13 73);
+  --primary-foreground: oklch(0.17 0.02 158);
+  --secondary: oklch(0.27 0.025 158);
+  --secondary-foreground: oklch(0.94 0.012 83);
+  --muted: oklch(0.25 0.02 158);
+  --muted-foreground: oklch(0.74 0.02 100);
+  --accent: oklch(0.75 0.1 153);
+  --accent-foreground: oklch(0.17 0.02 158);
+  --border: oklch(0.86 0.04 90 / 14%);
+  --input: oklch(0.86 0.04 90 / 16%);
+  --ring: oklch(0.76 0.13 73);
+  --neon-blue: oklch(0.76 0.13 73);
+  --neon-purple: oklch(0.68 0.1 35);
+  --neon-cyan: oklch(0.78 0.1 153);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -159,9 +183,9 @@
 }
 
 @utility glass {
-  background: color-mix(in oklab, var(--color-card) 55%, transparent);
-  backdrop-filter: blur(14px);
-  border: 1px solid color-mix(in oklab, white 10%, transparent);
+  background: color-mix(in oklab, var(--color-card) 78%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in oklab, var(--color-neon-cyan) 12%, transparent);
 }
 
 @utility glow-border {
@@ -202,9 +226,9 @@
 }
 .grid-bg {
   background-image:
-    linear-gradient(color-mix(in oklab, var(--color-neon-blue) 12%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--color-neon-purple) 12%, transparent) 1px, transparent 1px);
-  background-size: 60px 60px;
+    linear-gradient(color-mix(in oklab, var(--color-neon-blue) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-neon-purple) 6%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
   animation: grid-pan 20s linear infinite;
 }
 .floaty { animation: float-slow 8s ease-in-out infinite; }
