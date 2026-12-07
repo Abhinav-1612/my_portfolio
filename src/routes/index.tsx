@@ -440,33 +440,51 @@ function Services() {
 
 const PROJECTS: { title: string; desc: string; features: string[]; stack: string[]; demo?: string; featured?: boolean; repo?: string }[] = [
   {
-    title: "Research Paper Intelligence",
-    desc: "An agentic research assistant that reads complex papers, finds evidence with hybrid search, and answers questions with cited context.",
-    features: ["Agentic RAG", "Hybrid Search", "Cross-Encoder Reranking", "OCR Fallback", "Query Decomposition", "Langfuse Tracing"],
-    stack: ["Python", "FastAPI", "LangGraph", "BM25", "ChromaDB", "React"],
+    title: "ClinicFlow — Clinic Appointment Scheduler",
+    desc: "A full-stack clinic operations platform for front-desk teams and doctors. It supports secure role-based workflows for appointments, provider availability, visit notes, alerts, and operational reporting.",
+    features: ["Role-based access control", "JWT authentication", "6-state appointment lifecycle", "Immutable audit trail", "Recurring slot generation"],
+    stack: ["FastAPI", "React", "PostgreSQL", "SQLModel", "JWT"],
+    repo: "https://github.com/Abhinav-1612/BUSY_clinic-scheduler",
+    demo: "https://busy-clinic-scheduler.vercel.app/",
+  },
+  {
+    title: "NexAI — Multi-Task AI Assistant",
+    desc: "A multi-agent assistant orchestrated with LangGraph and FastAPI. A LLaMA-based router directs requests to specialist tools for web search, finance, weather, arXiv research, PDF question-answering, and agriculture data.",
+    features: ["LangGraph agent routing", "PDF RAG with Pinecone", "Live web and finance tools", "Weather and arXiv search", "Agriculture price lookup"],
+    stack: ["Python", "FastAPI", "React", "LangGraph", "Pinecone"],
     featured: true,
+    repo: "https://github.com/Abhinav-1612/Mutlitask_chatbot",
+    demo: "https://mutlitask-chatbot.vercel.app/",
+  },
+  {
+    title: "PDF Research Paper Analyzer",
+    desc: "An Agentic RAG platform for asking evidence-grounded questions over research papers and complex PDFs, combining document-aware ingestion, hybrid retrieval, reranking, and a self-correcting LangGraph workflow.",
+    features: ["Parent-child document chunking", "OCR fallback for scanned PDFs", "Dense + BM25 hybrid search", "Reciprocal Rank Fusion", "Cross-encoder reranking"],
+    stack: ["Python", "LangGraph", "FastAPI", "ChromaDB", "React"],
     repo: "https://github.com/Abhinav-1612/PDF-Researchpaper_analyser_GENAI_APP",
     demo: "https://pdf-researchpaperanalysergenaiapp.streamlit.app/",
   },
   {
-    title: "FastAPI Blog Application",
-    desc: "Secure full-stack blogging platform with JWT authentication and modern backend architecture.",
-    features: ["JWT Auth", "CRUD", "REST APIs", "SQLAlchemy", "React Frontend", "Protected Routes"],
-    stack: ["FastAPI", "React", "SQLAlchemy", "JWT", "MySQL"],
+    title: "NeuroAI — Alzheimer’s MRI Classification",
+    desc: "A research-focused MRI classification platform using a dual-branch EfficientNet-B0 and Swin-Tiny architecture with cross-attention fusion. The project reports 99.84% test accuracy and includes Grad-CAM explainability; it is not a substitute for clinical diagnosis.",
+    features: ["4-stage MRI classification", "EfficientNet-B0 + Swin-Tiny", "Cross-attention feature fusion", "Conditional W-GAN balancing", "Grad-CAM heatmaps"],
+    stack: ["PyTorch", "Streamlit", "OpenCV", "Swin Transformer", "W-GAN"],
+    repo: "https://github.com/Abhinav-1612/Alzheimer_disease_prediction_brain_MRI_scans_usingDL",
+    demo: "https://alzheimerdiseasepredictionbrainmriscansusingdl-djoxn8a7varuvqh.streamlit.app/",
   },
   {
-    title: "AI Multi Agent Assistant",
-    desc: "Autonomous multi-agent AI assistant that routes tasks across specialized agents for chat, tools, and reasoning.",
-    features: ["LangGraph", "Multi Agents", "Tool Calling", "Task Routing", "LLM Reasoning"],
-    stack: ["LangGraph", "LangChain", "FastAPI", "LLMs", "Agentic AI"],
-    demo: "https://mutlitaskchatbot-577qu3rmyfrufsquvph4aa.streamlit.app/",
+    title: "Resume Terminal — Autonomous AI Resume Tailor",
+    desc: "A multi-agent career assistant that reads job descriptions from URLs or PDFs, retrieves and reranks relevant GitHub projects, tailors a LaTeX resume, and provides a live mock-interview terminal.",
+    features: ["JD URL and PDF ingestion", "GitHub project retrieval with Qdrant", "Cross-encoder reranking", "LaTeX resume generation", "WebSocket mock interviews"],
+    stack: ["Python", "FastAPI", "LangGraph", "Qdrant", "Gemini + Groq"],
+    repo: "https://github.com/Abhinav-1612/AI-autonomous-resume-tailor-cum-interview-prep-guide",
+    demo: "https://huggingface.co/spaces/abhinavsingh16/resume-terminal",
   },
 ];
-
 function Projects() {
   return (
     <Section id="projects">
-      <SectionTitle eyebrow="Projects" title="Featured Work" sub="Selected builds across RAG, agentic AI, and backend systems." />
+      <SectionTitle eyebrow="Projects" title="Featured Work" sub="A selection of end-to-end products across agentic AI, full-stack engineering, document intelligence, and medical imaging." />
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
         {PROJECTS.map((p) => (
           <GlowCard key={p.title} className={`flex flex-col ${p.featured ? "lg:col-span-2 ring-1 ring-neon-cyan/30" : ""}`}>
@@ -485,7 +503,7 @@ function Projects() {
             <h3 className="mt-5 text-xl font-semibold">{p.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
-              {p.features.slice(0, 4).map((f) => (
+              {p.features.slice(0, 5).map((f) => (
                 <span key={f} className="text-[11px] rounded-full bg-white/5 border border-white/10 px-2 py-0.5 text-muted-foreground">{f}</span>
               ))}
             </div>
